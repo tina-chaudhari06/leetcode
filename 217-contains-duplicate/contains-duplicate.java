@@ -1,17 +1,15 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        Arrays.sort(nums);
+        Set<Integer> keys = new HashSet<>();
 
         int n = nums.length;
 
-        int i = 0;
-
-        while(i+1 < n){
-            if(nums[i] == nums[i+1]){
+        for(int i = 0; i < n; i++){
+            if(keys.contains(nums[i])){
                 return true;
             }
 
-            i++;
+            keys.add(nums[i]);
         }
 
         return false;
